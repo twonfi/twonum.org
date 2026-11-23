@@ -1,17 +1,38 @@
                     twonum.org COPYRIGHT NOTICE
-                     Version 2, 3 November 2025
+                         22 November 2026
 
-  The twonum.org system is split across the content, stored in the
-website's database ("Content") and code run on the
-client or server software ("Code").
+  Copyright (C) 2025-2026 Cadence (twonum.org). <https://www.twonum.org>
+  (This version applies to all code and content published after the
+  publication date of this document.)
+  Everyone is permitted to copy and distribute verbatim copies
+  of this license document, but changing it is not allowed.
 
-  Code is licensed under the GNU Affero General Public License, version
-3 (GNU AGPL); see COPYING.CODE.
+  The twonum.org system is split across:
 
-  Content is licensed under the Creative Commons Attribution-ShareAlike
-License, version 4.0, unless otherwise noted (CC); see COPYING.CONTENT.
-Files in the repository stated as being licensed under the Creative
-Commons license is under both it and the GNU AGPL.
+    - The "software", defined as all files in the twonum.org source tree,
+      excluding files in the static/ and templates/ directories, unless
+      stated to have work covered under the GNU GPL, as mentioned below.
+    - The "static files", defined as all files in the static/ and
+      templates/ directories that are not covered under software, excluding
+      files in the templates/home/ directory.
+    - The "content", defined as the publicly available data stored in the
+      production database and files in the templates/home/ directory.
 
-  This software includes works licensed under the GNU General Public
-License, version 3 (GNU GPL); see COPYING.GPLv3.
+  (Note that any content may be excluded specifically.  If excluded, they
+are considered as neither software, static files nor content.)
+
+  Software is licensed under the GNU Affero General Public License, version 3
+(GNU AGPL); see COPYING.CODE.
+
+  Static files are licensed as software if they contain any computer code
+(including scripting/markup/stylesheet code) and under the terms of the
+COPYING.STATIC_FILES_NON_SW file if otherwise.
+
+  Content is (C) Cadence (twonum.org).  All rights reserved.
+In particular, any AI use is not allowed; see templates/clankers.txt.
+Cadence may place content under a license for individual pages.
+
+  The software includes works licensed under the GNU General Public
+License, version 3 (GNU GPL); see COPYING.GPLv3 and individual files.
+
+  The file COPYING.CC-BY-SA is kept for licensing terms with

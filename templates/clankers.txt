@@ -31,10 +31,6 @@ DATA POISONING, AND PUBLIC HUMILIATION.
 Q.  Can I feed your Bluesky post into AI?
     A.  No.
 
-Q.  Why do you have this policy if so much of your stuff is Creative Commons?
-    A.  I control who can use my bandwidth and my resources on my servers.
-        And you're violating the license anyway.
-
 Q.  What is public humiliation?  Why do you have it?
     A.  It's the consequences for violating this policy.
         This may include a post on Reddit, Bluesky, or this website.

@@ -324,25 +324,3 @@ SPECTACULAR_SETTINGS = {
 
 # django-graphene
 GRAPHENE = {"SCHEMA": "twonumorg.schema.schema"}
-
-# django-comments-xtd
-# COMMENTS_APP = "django_comments_xtd"
-# COMMENTS_XTD_MAX_THREAD_LEVEL = 2
-# COMMENTS_XTD_APP_MODEL_OPTIONS = {
-#     "default": {
-#         "allow_flagging": True,
-#         "allow_feedback": True,
-#         "show_feedback": True,
-#         "who_can_post": "all",
-#     },
-# }
-# COMMENTS_XTD_FROM_EMAIL = env("EMAIL_FROM")
-# COMMENTS_XTD_CONTACT_EMAIL = env("EMAIL_CONTACT")
-# COMMENTS_XTD_API_GET_USER_AVATAR = "core.utils.avatar_url_from_comment"
-
-# django-avatar
-AVATAR_PROVIDERS = (
-    "avatar.providers.PrimaryAvatarProvider",
-    "avatar.providers.GravatarAvatarProvider",
-)
-AVATAR_GRAVATAR_DEFAULT = "identicon"

@@ -16,8 +16,8 @@
     <content url="file://$MODULE_DIR$">
       <excludeFolder url="file://$MODULE_DIR$/.venv" />
       <excludeFolder url="file://$MODULE_DIR$/COPYING.CODE" />
-      <excludeFolder url="file://$MODULE_DIR$/COPYING.CONTENT" />
       <excludeFolder url="file://$MODULE_DIR$/COPYING.GPLv3" />
+      <excludeFolder url="file://$MODULE_DIR$/COPYING.CC-BY-SA" />
     </content>
     <orderEntry type="jdk" jdkName="~\git\alcremie.twonum.org\twonum\twonum.org\.venv" jdkType="Python SDK" />
     <orderEntry type="sourceFolder" forTests="false" />
