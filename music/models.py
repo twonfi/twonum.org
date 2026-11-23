@@ -1,3 +1,31 @@
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence
+#  <https://www.twonum.org/>
+#
+#  This file is part of the twonum.org software.
+#
+#  twonum.org is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Affero General Public License as
+#  published by the Free Software Foundation, either version 3 of the
+#  License, or (at your option) any later version.
+#
+#  twonum.org is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Affero General Public License for more details.
+#
+#  You should have received a copy of the GNU Affero General Public
+#  License along with twonum.org.  If not, see
+#  <https://www.gnu.org/licenses/>.
+
+"""Models kept for future uses.
+
+These aren't actually used anywhere in the software but are useful if I
+want to self-host MusicBrainz data.
+
+I haven't built the bridge between CadenceNet and twonum.org, so this is
+currently useless.
+"""
+
 from django.core.exceptions import ValidationError
 from django.db import models
 from django.core.validators import RegexValidator

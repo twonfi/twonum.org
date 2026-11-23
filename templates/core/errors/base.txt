@@ -1,0 +1,26 @@
+    ~~~~~~~~~~~~~~~~~~~~~~~~
+    ->  GRAND EXPEDITION LOG
+        ENTRY 937,{% block status %}???{% endblock status %}
+        {% now 'r' %}
+
+     ~~~
+{% block message %}{% endblock message %}
+  Looks like there's a note from Cadence. It reads...
+{% if message %}
+{{ message }}
+{% else %}{% block cadence_note %}
+  "Yeah, I don't know much. Sorry!"
+{% endblock cadence_note %}{% endif %}
+  I still have to decipher what Cadence is conveying.
+
+                                                        ~~~
+
+<> ---------------------------------------------------------- <>
+
+Check out <https://www.twonum.org/easteregg/>!
+
+<> ---------------------------------------------------------- <>
+
+© 2025-{% now 'Y' %} Cadence (twonum.org).
+
+{% now 'r' %}

@@ -5,6 +5,12 @@ from django.conf import settings
 from tndebug.forms import DebugForm
 
 
+def prod_error(request):
+    raise PermissionDenied('This realm exists for debugging.'
+                           '\nIt contains unsafe features'
+                           ' and is disabled in production.')
+
+
 def debug_form(request):
     if not settings.DEBUG:
         raise PermissionDenied

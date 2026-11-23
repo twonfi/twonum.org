@@ -1,13 +1,17 @@
-There was an error in the twonum.org application.
-That's all Cadence knows.
+{% extends 'core/errors/base.txt' %}
 
-If you keep seeing this, please email Cadence at
-<tno&[this domain name, without www]>.
+{% block status %}500{% endblock status %}
 
 <> ---------------------------------------------------------- <>
+{% block message %}
+  As I was trying that mysterious device Cadence gave me, all it
+said was "INTERNAL ERROR."
 
-© twonum.
-Licensed under the GNU Affero General Public License, version 3
-and Creative Commons Attribution-ShareAlike 4.0 International.
-There is absolutely no warranty.
-Source code: <https://github.com/twonfi/twonum.org>
+  We're both clueless about that occurrence.
+{% endblock message %}
+
+{% block cadence_note %}
+  "Maybe try again first. If you still can't use it, then can
+you please post a letter to me about that odd thing at
+hostmaster [at] twonum [dot] org? I might be able to help."
+{% endblock cadence_note %}

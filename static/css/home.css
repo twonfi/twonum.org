@@ -29,3 +29,48 @@
   display: block;
   margin: 0.3em;
 }
+
+#now-playing {
+  font-family: 'Departure Mono', monospace;
+  display: flex;
+  border-radius: 5px;
+  padding: 0.5em;
+  width: fit-content;
+
+  #now-playing-cover {
+    width: 8em;
+    margin-right: 0.5em;
+    border-radius: 5px;
+  }
+
+  a {
+    color: white;
+  }
+
+  #now-playing-data-container {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.8em;
+
+    #now-playing-track {
+      font-size: 1.6em;
+    }
+
+    #now-playing-info {
+      margin-top: auto;
+      font-size: 0.9em;
+    }
+  }
+}
+#now-playing {
+  background-color: #2b2b2bbb;
+}
+#now-playing.playing {
+  background-color: #0e7bc4bb;
+}
+#now-playing.playing #now-playing-cover {
+  cursor: zoom-in;
+}
+#now-playing:not(.playing) #now-playing-cover {
+  cursor: not-allowed;
+}

@@ -1,16 +1,23 @@
-You don't have permission to do this.{% if not exception %}
-That's all Cadence knows.{% endif %}
+{% extends 'core/errors/base.txt' %}
 
-{% if exception %}<> ---------------------------------------------------------- <>
+{% block status %}403{% endblock status %}
 
-The message was:
+<> ---------------------------------------------------------- <>
+{% block message %}
+  Me and Cadence were turned away from entering that mysterious
+realm. We were inexperienced for the rift.
+{% endblock message %}
+
+{% block cadence_note %}
+  "You aren't allowed to do that. This page may have been
+disabled or exists only for administrative purposes, in which
+case, you don't need to access it."{% if exception %}
+
+The message from the software was:
+
+----------------------------------------------------------
 
 {{ exception }}
 
-{% endif %}<> ---------------------------------------------------------- <>
-
-© twonum.
-Licensed under the GNU Affero General Public License, version 3
-and Creative Commons Attribution-ShareAlike 4.0 International.
-There is absolutely no warranty.
-Source code: <https://github.com/twonfi/twonum.org>
+----------------------------------------------------------{% endif %}
+{% endblock cadence_note %}

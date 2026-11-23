@@ -1,3 +1,22 @@
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence
+#  <https://www.twonum.org/>
+#
+#  This file is part of the twonum.org software.
+#
+#  twonum.org is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Affero General Public License as
+#  published by the Free Software Foundation, either version 3 of the
+#  License, or (at your option) any later version.
+#
+#  twonum.org is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Affero General Public License for more details.
+#
+#  You should have received a copy of the GNU Affero General Public
+#  License along with twonum.org.  If not, see
+#  <https://www.gnu.org/licenses/>.
+
 from django.contrib import admin
 from django.urls import path, include, re_path
 from django.views.i18n import JavaScriptCatalog
@@ -13,6 +32,7 @@ from graphene_django.views import GraphQLView
 import core.views
 from doublefloat.sitemaps import DoubleFloatSitemap
 from projects.sitemaps import ProjectsSitemap
+from tndebug.views import prod_error
 
 admin.site.site_header = "twonum.org administration"
 admin.site.site_title = "Administration – twonum.org"  # En dash
@@ -79,6 +99,8 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns.append(path("tndebug/", include("tndebug.urls")))
+else:
+    urlpatterns.append(re_path(r'tndebug/.*', prod_error))
 
 # Handle media files in development
 if settings.DEBUG:

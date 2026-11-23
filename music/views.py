@@ -1,8 +1,33 @@
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence
+#  <https://www.twonum.org/>
+#
+#  This file is part of the twonum.org software.
+#
+#  twonum.org is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Affero General Public License as
+#  published by the Free Software Foundation, either version 3 of the
+#  License, or (at your option) any later version.
+#
+#  twonum.org is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Affero General Public License for more details.
+#
+#  You should have received a copy of the GNU Affero General Public
+#  License along with twonum.org.  If not, see
+#  <https://www.gnu.org/licenses/>.
+
 from django.core.exceptions import PermissionDenied
+from django.http.request import HttpRequest
 from django.http.response import HttpResponse
 from django.shortcuts import render
 from django.db import transaction
+from django.views.decorators.cache import cache_page
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
+from music import get_what_cadence_is_blasting_in_her_ears, \
+    get_what_cadence_is_blasting_in_her_ears_but_cached
 from music.forms import TrackAdderForm
 from music.models import Track
 from core.views import error_401
@@ -87,3 +112,20 @@ def track_adder(request):
     }
 
     return render(request, "music/track_adder.html", context)
+
+
+@api_view(['GET'])
+def now_playing(request: HttpRequest) -> Response:
+    """I wonder what Cadence is listening to?
+
+    This is what she's enjoying at the moment!
+
+    Returns:
+        The data, or False if Cadence is not listening to anything.
+        It's False because None (null) doesn't work.
+    """
+    data = get_what_cadence_is_blasting_in_her_ears_but_cached()
+
+    if data is None:
+        return Response(False)
+    return Response(data._asdict())

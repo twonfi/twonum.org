@@ -5,6 +5,7 @@ from django.views.decorators.csp import csp_override
 from django.conf import settings
 from django.urls import reverse
 
+import twonumorg.eastereggs
 from home.models import Button
 
 

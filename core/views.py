@@ -38,20 +38,19 @@ def error_401(request, message: str | None = None):
 
 
 # noinspection PyUnusedLocal
-def error_403(request, exception):
-    context = {
-        "exception": str(exception),
-    }
+def error_403(request, exception: Exception | None = None):
+    context = {}
+    if exception:
+        context["exception"] = str(exception)
     resp = render(request, "core/errors/403.txt", context, status=403)
     resp["Content-Type"] = "text/plain; charset=utf-8"
     return resp
 
 
-# noinspection PyUnusedLocal
+# noinspection unused-parameter
 def error_404(request, exception):
     resp = render(request, "core/errors/404.txt", status=404)
     resp["Content-Type"] = "text/plain; charset=utf-8"
-    resp["The-Truly-Evil-Devs"] = "Status: 404"
     return resp
 
 

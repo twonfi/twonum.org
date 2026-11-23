@@ -8,20 +8,6 @@
 {% endblock %}
 
 {% block main %}
-<!--||  If you're in DevTools, please double-click this comment.  ||
-
-                                                    -------
-                                                   |> Yes |
-      ----------                                    | No  |    <---- you see, tonight, it could go either way
-      |  Rika  |                                    -------
-    __----------___________________________________
-   |                                               |
-   |  Do you like Pokémon, Cadence?                |
-   |                                               |
-   |_______________________________________________|
-
--->
-
   <h1>hello, it's Cadence!</h1>
   <p>Hello! I'm Cadence, with my online username, twonum.</p>
   <p>I do some programming, some art, and going on adventures, sometimes. And "a global media franchise."</p>
@@ -37,32 +23,50 @@
     <li>online privacy</li>
     <li>video games</li>
     <li>yes, it's Pokémon!</li>
+    <li>it's...<a href="https://www.project-voltage.jp/">another music collaboration</a>?</li>
   </ul>
 
   <h2>what I <em>hate</em></h2>
   <ul>
     <li>artificial intelligence. use your noggin!</li>
     <li>people that don't care about consent. <strong>don't touch me</strong>, ugh.</li>
-    <li>social media and other proprietary, data-tracking silos</li>
-    <li>Discord. please use Matrix instead.</li>
+    <li>reliance on social media and other proprietary, data-tracking silos</li>
   </ul>
 
   <hr>
 
   <section id="bgm">
     <h2>music!</h2>
-    <p>Here's some music to listen to! This is licensed under <a
-            href="https://creativecommons.org/licenses/by-nc/4.0/deed">CC BY-NC</a>. Please support these artists!</p>
-    <div class="phantomaplayer">
-      <img src="{% static 'bespoke2023/cover.png' %}" alt>
-      <audio controls src="{% static 'bespoke2023/7.flac' %}"><a href="{% static 'bespoke2023/7.flac' %}">Open</a></audio>
-      <span>
-        <a href="https://gratiaproductions.bandcamp.com/album/bespoke-gts-2023">BespokE: GTS 2023</a>
-        Sparxe vs. takehirotei &ndash; Cosmic Fragmentation
-      </span>
-      <a href="https://gratiaproductions.bandcamp.com/album/bespoke-gts-2023" title="Buy on Bandcamp">
-        <img class="phantomaplayer-bandcamp" src="{% static 'img/bandcamp.svg' %}" alt="Bandcamp"></a>
+    <noscript>
+      This requires JavaScript.
+      If you want to get some JSON, <a href="/api/v1/whats-cadence-vibing-to/">get the raw data</a>
+      or <a href="https://listenbrainz.org/user/twonum/">get the data directly from ListenBrainz</a>.
+    </noscript>
+    <p>Here's what I'm listening to right now! This is cached, so it might be delayed by up to 30 seconds.</p>
+    <p>This updates every 30 seconds for up to 30 minutes; no need to refresh.</p>
+    <p>Click the image for a full cover art image (opens in a new window)
+      or the track title to open ListenBrainz, where you can listen to and buy the track!</p>
+    <div id="now-playing" class="yesscript">
+      <a id="now-playing-cover-link" href="{% static 'img/cover.svg' %}" aria-disabled="true"><img
+            src="{% static 'img/cover.svg' %}"
+            alt="Full size cover art (new window)"
+            id="now-playing-cover"
+            referrerpolicy="no-referrer"
+      ></a>
+      <div id="now-playing-data-container">
+        <div id="now-playing-data">
+          <a href="https://listenbrainz.org/user/twonum/" id="now-playing-track">...</a>
+          <div id="now-playing-artist">...</div>
+          <div id="now-playing-release">...</div>
+        </div>
+        <div id="now-playing-info">
+          <span id="now-playing-update-time">updating now...</span>
+          <br>
+          <a href="https://listenbrainz.org/user/twonum/">twonum on ListenBrainz</a>
+        </div>
+      </div>
     </div>
+    <script src="{% static 'js/now-playing.js' %}"></script>
   </section>
 
   <section id="buttons">
@@ -107,7 +111,7 @@
     </div>
   </article>
   <article id="easter-egg">
-    <h1>fun fact!</h1>
+    <h2>fun fact!</h2>
     <p>I hide Easter eggs around the website sometimes. View the source and look just before <code>&lt;/head></code>.</p>
   </article>
 {% endblock main %}

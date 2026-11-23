@@ -1,3 +1,22 @@
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence
+#  <https://www.twonum.org/>
+#
+#  This file is part of the twonum.org software.
+#
+#  twonum.org is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Affero General Public License as
+#  published by the Free Software Foundation, either version 3 of the
+#  License, or (at your option) any later version.
+#
+#  twonum.org is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Affero General Public License for more details.
+#
+#  You should have received a copy of the GNU Affero General Public
+#  License along with twonum.org.  If not, see
+#  <https://www.gnu.org/licenses/>.
+
 from pathlib import Path
 import os
 
@@ -16,6 +35,8 @@ env = Env(
     INSTALLED_APPS=(list, []),
     NOINDEX=(bool, True),
     SERVER=(str, ""),
+    LISTENBRAINZ_USER_TOKEN=(str, None),
+    MEMCACHED_LOCATION=(str, None),
     # Email
     EMAIL_SMTP_HOST=(str, ""),
     EMAIL_SMTP_PORT=(int, 25),
@@ -62,7 +83,6 @@ INSTALLED_APPS = [
     "tz_detect",
     "django_filters",
     "martor",
-    "avatar",
     "graphene_django",
     # DRF
     "rest_framework",
@@ -92,7 +112,6 @@ INSTALLED_APPS = [
     "music.apps.MusicConfig",
     "tndebug.apps.TnDebugConfig",
     "cityfolk.apps.CityFolkConfig",
-    "ogerpon.apps.OgerponConfig"
 ]
 INSTALLED_APPS += env("INSTALLED_APPS")
 
@@ -269,7 +288,33 @@ SITE_ID = env("SITE_ID")
 SERVER = env("SERVER")
 
 # NOINDEX
+# does this even work?
 NOINDEX = env("NOINDEX")
+
+# Caching
+#
+# Cadence likes Memcached and has strong opinions on Redis.
+# She calls it "corporate agplv3 abuse, basically like mongodb".
+#
+# You don't actually need Memcached to get the software working, but
+# it's used to cache external API responses.
+# If MEMCACHED_LOCATION is None, it will use whatever Django comes with,
+# but it's not even a proper in-memory cache.
+MEMCACHED_LOCATION = env('MEMCACHED_LOCATION')
+if MEMCACHED_LOCATION:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.memcached.PyMemcacheCache',
+            'LOCATION': MEMCACHED_LOCATION,
+        }
+    }
+else:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'unique-snowflake',
+        }
+    }
 
 # allauth
 ACCOUNT_ADAPTER = "core.adapters.NoSignupAccountAdapter"
@@ -324,3 +369,6 @@ SPECTACULAR_SETTINGS = {
 
 # django-graphene
 GRAPHENE = {"SCHEMA": "twonumorg.schema.schema"}
+
+# Cadence
+LISTENBRAINZ_USER_TOKEN = env('LISTENBRAINZ_USER_TOKEN')

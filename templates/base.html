@@ -6,6 +6,7 @@
   <title>{% block head_title %}{% endblock head_title %}{{ title }}{% if show_site_name_in_title is not False %} &ndash; {{ request.site.name }}{% endif %}</title>
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link href="https://twonum.org/_f/Outfit/1.css" rel="stylesheet" integrity="sha512-M+KY+VRjfG2n8vhjZ4Qw+++aELqpDFlevb2c8sfXJwdHuRWDRjGnLFwjjbYdSgc6w6U0RnwS8Lxx6k1SrW8tjg==" crossorigin>
+  <link href="https://twonum.org/_f/DepartureMono/2.css" rel="stylesheet" integrity="sha512-RzUPo5cjtxmfybJz86i8K7anzZ+xU1YSameEtd83/NU6cpbRTJHoGy75Zs7FkFbdaDzhC+0gNNB0UzR4klya+g==" crossorigin>
   <link rel="icon" href="{% static 'favicons/favicon.ico' %}" type="image/x-icon">
   <link rel="icon" href="{% static 'favicons/favicon-256.png' %}" type="image/png" sizes="256x256">
   <link rel="icon" href="{% static 'favicons/favicon.svg' %}" type="image/svg+xml">
@@ -21,11 +22,9 @@
     </style>
   </noscript>
 {% block head %}{% endblock head %}
-  <!-- Open the console if you're in DevTools!
-       Or, go to <https://www.twonum.org/easteregg/>.
-
-{{ pokemon_question|safe }}
-
+  <!--
+    There used to be an Easter egg here, but I removed it because it's not compliant.
+    It's still on <https://www.twonum.org/easteregg/>.
   -->
   <script async fetchpriority="low" src="{% static 'js/pokemon-question.js' %}"></script>
   <!--
@@ -73,18 +72,15 @@
   </div>
   <footer class="px-5 py-4">
     &copy; 2025&ndash;{% now "Y" %} Cadence (twonum.org).
-    Unless otherwise noted, content licensed under
-    <a href="{% static 'licenses/cc-by-sa-4.0.txt' %}">CC BY-SA 4.0</a>
-    and code licensed under <a href="{% static 'licenses/agplv3.txt' %}">AGPLv3</a>.
     <br>
     {% if not bare %}
       <strong>You may not access or use this file or any other data on twonum.org for any AI-related purposes.</strong>
       See <a href="/clankers.txt">https://www.twonum.org/clankers.txt</a>.
       <br>
     {% endif %}
-    <a href="https://github.com/twonfi/twonum.org">Source code</a>
+    <a href="https://alcremie.twonum.org/twonum/twonum.org">Source code</a>
   </footer>
-{% load tz_detect %}{% tz_detect %}
+{#{% load tz_detect %}{% tz_detect %}#}
 {% if masonry %}<script src="{% static 'js/masonry.js' %}"></script>{% endif %}
 </body>
 </html>

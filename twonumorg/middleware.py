@@ -24,10 +24,6 @@ class BlockUserAgentsMiddleware:
 <> ---------------------------------------------------------- <>
 
 This crawler is not allowed to access twonum.org.
-Please obey robots.txt.
-
-YOU MAY NOT ACCESS OR USE THE DATA ON TWONUM.ORG FOR ANY
-AI-RELATED PURPOSES.
 See <https://www.twonum.org/clankers.txt>.
 
 <> ---------------------------------------------------------- <>
@@ -37,10 +33,9 @@ method on hub.twonum.org.
 
 <> ---------------------------------------------------------- <>
 
-© twonum.
-Licensed under the GNU Affero General Public License, version 3
-and Creative Commons Attribution-ShareAlike 4.0 International.
-There is absolutely no warranty.
+© 2025-2026 Cadence (twonum.org).
+
+403_AICRAWLER
 """
     ALLOWED_PATH_REGEX = re.compile(
         r"^/(?:robots\.txt|\.well-known/.*|clankers\.txt)$"
