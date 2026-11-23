@@ -40,7 +40,7 @@ def pokemon_question(pad: int = 0, comment: str | None = None, name: str = "Cade
     #                                                  |> Yes |
     #                                                   | No  |  <-- %s
     #   ------------                                    -------
-    #  |    Rika    | ____________________________________
+    #  |    Rika    | ___________________________________
     #   ------------                                     |
     #    |  Do you like Pokémon, Cadence?                |
     #    |                                               |

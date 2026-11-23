@@ -92,6 +92,7 @@ INSTALLED_APPS = [
     "music.apps.MusicConfig",
     "tndebug.apps.TnDebugConfig",
     "cityfolk.apps.CityFolkConfig",
+    "ogerpon.apps.OgerponConfig"
 ]
 INSTALLED_APPS += env("INSTALLED_APPS")
 
