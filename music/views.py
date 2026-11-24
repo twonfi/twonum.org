@@ -17,17 +17,17 @@
 #  License along with twonum.org.  If not, see
 #  <https://www.gnu.org/licenses/>.
 
+from datetime import datetime
+
 from django.core.exceptions import PermissionDenied
 from django.http.request import HttpRequest
 from django.http.response import HttpResponse
 from django.shortcuts import render
 from django.db import transaction
-from django.views.decorators.cache import cache_page
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
-from music import get_what_cadence_is_blasting_in_her_ears, \
-    get_what_cadence_is_blasting_in_her_ears_but_cached
+from music import get_what_cadence_is_blasting_in_her_ears_but_cached
 from music.forms import TrackAdderForm
 from music.models import Track
 from core.views import error_401
@@ -126,6 +126,6 @@ def now_playing(request: HttpRequest) -> Response:
     """
     data = get_what_cadence_is_blasting_in_her_ears_but_cached()
 
-    if data is None:
-        return Response(False)
+    if isinstance(data, datetime):
+        return Response({'query_time': data})
     return Response(data._asdict())

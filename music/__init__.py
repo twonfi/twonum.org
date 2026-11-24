@@ -39,7 +39,7 @@ class NowPlayingData(NamedTuple):
     query_time: datetime
 
 
-def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPlayingData | None:
+def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPlayingData | datetime:
     """Get the song Cadence is listening to from ListenBrainz.
 
     Raises:
@@ -48,7 +48,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
 
     Returns:
         The data from ListenBrainz. If Cadence is not listening to
-        anything (as reported by ListenBrainz), ``None``.
+        anything (as reported by ListenBrainz), the query time.
     """
     if token:
         token = token
@@ -75,7 +75,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
     np_data = now_playing.json()['payload']
 
     if not np_data['listens']:
-        return None
+        return datetime.now(timezone.utc)
 
     track_metadata = np_data['listens'][0]['track_metadata']
 
@@ -122,7 +122,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
     return data
 
 
-def get_what_cadence_is_blasting_in_her_ears_but_cached() -> NowPlayingData | None:
+def get_what_cadence_is_blasting_in_her_ears_but_cached() -> NowPlayingData | datetime:
     """Get the song Cadence is listening to, but cached.
 
 
@@ -130,8 +130,13 @@ def get_what_cadence_is_blasting_in_her_ears_but_cached() -> NowPlayingData | No
         ImproperlyConfigured: If ``LISTENBRAINZ_USER_TOKEN`` isn't set
             in ``.env`` and ``token`` is not passed.
 
+    Raises:
+        ImproperlyConfigured: If ``LISTENBRAINZ_USER_TOKEN`` isn't set
+            in ``.env`` and ``token`` is not passed.
+
     Returns:
-        The data from ListenBrainz.
+        The data from ListenBrainz. If Cadence is not listening to
+        anything (as reported by ListenBrainz), the query time.
     """
     cache_key = 'now_playing'
 

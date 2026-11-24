@@ -1,3 +1,5 @@
+// noinspection JSUnresolvedReference
+
 /*
  * Copyright (C) 2026 twonum.org, otherwise known as Cadence
  * <https://www.twonum.org/>
@@ -87,18 +89,17 @@ function updateNowPlaying(first=false) {
     });
     const nowPlaying = await nowPlayingResp.json();
 
-    if (nowPlaying) {
-      nowPlayingElem.className = 'playing';
+    window.nowPlayingQueryTime = new Date(nowPlaying.query_time);
 
-      window.nowPlayingQueryTime = new Date(nowPlaying.query_time);
+    if (nowPlaying.track_title) {
+      nowPlayingElem.className = 'playing';
 
       track.innerText = nowPlaying.track_title;
       artist.innerText = nowPlaying.artist_name;
       release.innerText = nowPlaying.release_title;
     } else {
-      window.nowPlayingQueryTime = new Date();
-
       nowPlayingElem.className = '';
+
       track.innerText = 'not playing';
       artist.innerText = '―';
       release.innerText = '―';
