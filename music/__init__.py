@@ -20,7 +20,7 @@
 """The rhythm, lyrics, and cadence of Cadence's website."""
 
 from typing import NamedTuple
-from datetime import datetime
+from datetime import datetime, timezone
 
 import requests
 from django.conf import settings
@@ -116,7 +116,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
         release_title=track_metadata['release_name'],
         track_title=track_metadata['track_name'],
         duration=duration,
-        query_time=datetime.now(),
+        query_time=datetime.now(timezone.utc),
     )
 
     return data
