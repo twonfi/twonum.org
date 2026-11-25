@@ -295,6 +295,12 @@ details {
   }
 }
 
+::details-content {
+  margin-left: 1em;
+  padding-left: 0.5em;
+  border-left: dotted 2px #5b6ee1;
+}
+
 fieldset {
   border: 2px dotted #453d57;
 
