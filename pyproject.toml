@@ -3,8 +3,8 @@ name = "twonumorg"
 version = "1.0.0"
 requires-python = ">=3.14"
 dependencies = [
-    "django[argon2]==6.1.4",
-    "psycopg==3.3.10",
+    "django[argon2]~=6.1.4",
+    "psycopg~=3.3.10",
     "django-allauth[mfa,socialaccount]~=65.23.0",
     "fido2~=2.3.0",
     "django-widget-tweaks~=1.6.0",

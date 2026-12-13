@@ -1196,7 +1196,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "django", extras = ["argon2"], specifier = "==6.1.4" },
+    { name = "django", extras = ["argon2"], specifier = "~=6.1.4" },
     { name = "django-allauth", extras = ["mfa", "socialaccount"], specifier = "~=65.23.0" },
     { name = "django-cleanup", specifier = "~=9.0.0" },
     { name = "django-cors-headers", specifier = "~=4.9.0" },
@@ -1217,7 +1217,7 @@ requires-dist = [
     { name = "martor", specifier = "~=1.9.2" },
     { name = "nh3", specifier = "~=0.3.8" },
     { name = "pillow", specifier = "~=13.0.0" },
-    { name = "psycopg", specifier = "==3.3.10" },
+    { name = "psycopg", specifier = "~=3.3.10" },
     { name = "pygments", specifier = "~=2.21.0" },
     { name = "pymemcache", specifier = "~=4.0.0" },
     { name = "requests", specifier = "~=2.34.2" },
