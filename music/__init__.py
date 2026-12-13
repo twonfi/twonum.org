@@ -19,6 +19,7 @@
 
 """The rhythm, lyrics, and cadence of Cadence's website."""
 
+import logging
 from typing import NamedTuple
 from datetime import datetime, timezone
 
@@ -26,6 +27,8 @@ import requests
 from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.core.cache import cache
+
+logger = logging.getLogger(__name__)
 
 
 class NowPlayingData(NamedTuple):
@@ -62,8 +65,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
     session = requests.Session()
     session.headers.update({
         'Accept': 'application/json',
-        'User-Agent': 'twonumorg/cadence/1.0 (webmaster@twonum.org)'
-                      ' python-requests django',
+        'User-Agent': 'twonumorg/1.0 (webmaster@twonum.org)',
         'Authorization': f'Token {token}',
     })
 
@@ -71,6 +73,17 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
         'https://api.listenbrainz.org/1/user/twonum/playing-now'
     )
     now_playing.raise_for_status()
+    # some bot verification thing the API implemented
+    # I am very sure this is not intentional, considering the API is
+    # publicly documented
+    # even the ListenBrainz website broke, and this has been discussed
+    # in the ListenBrainz room on Matrix/IRC
+    if 'application/json' not in now_playing.headers['Content-Type']:
+        logger.warning(
+            "** OOPS! -- The ListenBrainz API didn't return JSON,"
+            " possibly serving a bot challenge."
+            " Continuing by returning an empty response.")
+        return datetime.now(timezone.utc)
 
     np_data = now_playing.json()['payload']
 
@@ -91,6 +104,13 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
             },
         )
         mb_resp.raise_for_status()
+        # same bot verification used for now_playing
+        if 'application/json' not in mb_resp.headers['Content-Type']:
+            logger.warning(
+                "** OOPS! -- The ListenBrainz API didn't return JSON,"
+                " possibly serving a bot challenge."
+                " Continuing by returning an empty response.")
+            return datetime.now(timezone.utc)
 
         mb_data = mb_resp.json()
         caa_mbid = mb_data['metadata']['release']['caa_release_mbid']
@@ -99,7 +119,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
         cover_full_size_url = f'https://coverartarchive.org/release/{caa_mbid}/front'
         cover_url = f'{cover_full_size_url}-250'
         listenbrainz_url = f'https://listenbrainz.org/track/{recording_mbid}/'
-    except requests.exceptions.HTTPError, IndexError, KeyError:
+    except requests.exceptions.HTTPError, IndexError, KeyError, ValueError:
         cover_url = None
         cover_full_size_url = None
         listenbrainz_url = None
@@ -124,7 +144,6 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
 
 def get_what_cadence_is_blasting_in_her_ears_but_cached() -> NowPlayingData | datetime:
     """Get the song Cadence is listening to, but cached.
-
 
     Raises:
         ImproperlyConfigured: If ``LISTENBRAINZ_USER_TOKEN`` isn't set
