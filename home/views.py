@@ -20,7 +20,7 @@ def _latest_or_none(model: type[Model], *args):
 
 def index(request):
     context = {
-        "title": "twonum's website",
+        "title": "cadence of twonum's website",
         "show_site_name_in_title": False,
         "h1_from_title": False,
         "buttons": Button.objects.filter(
