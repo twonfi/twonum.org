@@ -29,8 +29,9 @@
   <h2>what I <em>hate</em></h2>
   <ul>
     <li>artificial intelligence. use your noggin!</li>
-    <li>people that don't care about consent. <strong>don't touch me</strong>, ugh.</li>
-    <li>reliance on social media and other proprietary, data-tracking silos</li>
+    <li>people who don't respect people</li>
+    <li>car-dependent places</li>
+    <li>social media</li>
   </ul>
 
   <hr>
@@ -100,14 +101,28 @@
   </div>
   <article id="webrings">
     <h2>webrings!</h2>
-    <script src="{% static 'ext/pagering/embed.js' %}"></script>
-    <pagering-link theme="dark"></pagering-link>
-    <iframe id="hc-webring" title="Hack Club Webring" src="https://webring.hackclub.com/embed.html" width="90" height="40"></iframe>
     <div id="no-ai-webring">
-      <a href="https://baccyflap.com/noai/?prv&s=two" target="_top">« prev</a> |
-      <a href="https://baccyflap.com/noai" target="_blank">no AI webring</a>
-      <a style="font-size:60%" href="https://baccyflap.com/noai/?rnd" target="_top">(random)</a> |
-      <a href="https://baccyflap.com/noai/?nxt&s=two" target="_top">next »</a>
+      <a class="wr-prev" href="https://baccyflap.com/noai/?prv&s=two">« prev</a>
+
+      <a class="wr-main" href="https://baccyflap.com/noai">
+        <span id="wr-logo">🚫🤖</span> No AI Webring</a>
+      <a class="wr-rand" href="https://baccyflap.com/noai/?rnd">(random)</a>
+      <a class="wr-next" href="https://baccyflap.com/noai/?nxt&s=two">next »</a>
+    </div>
+    <div id="page-ring">
+      {# this is good enough; doesn't even have redirect URLs #}
+      <a class="wr-prev" href="https://pagering.gideon.sh/to/twonum/prev">« prev</a>
+      <a class="wr-main" href="https://pagering.gideon.sh/">
+        <img class="wr-logo" src="{% static 'webrings/page-ring.png' %}" alt> page webring</a>
+      <a class="wr-rand" href="https://pagering.gideon.sh/to/random">(random)</a>
+      <a class="wr-next" href="https://pagering.gideon.sh/to/twonum/next">next »</a>
+    </div>
+    <div id="hack-club-webring">
+      {# this is good enough; doesn't even have redirect URLs #}
+      <a class="wr-prev" href="https://toonshou.in">« prev</a>
+      <a class="wr-main" href="https://webring.hackclub.com/">
+        <img class="wr-logo" src="{% static 'webrings/hack-club-webring.png' %}" alt> Hack Club Webring</a>
+      <a class="wr-next" href="https://yaoi.tech/">next »</a>
     </div>
   </article>
   <article id="easter-egg">
