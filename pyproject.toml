@@ -1,7 +1,7 @@
 [project]
 name = "twonumorg"
 version = "1.0.0"
-requires-python = ">=3.14"
+requires-python = "==3.14.11"
 dependencies = [
     "django[argon2]~=6.1.4",
     "psycopg~=3.3.10",
@@ -38,11 +38,10 @@ maintainers = [
   {name = "twonum", email = "two@twonum.org"}
 ]
 readme = "README.md"
-license = "AGPL-3.0-or-later"
 license-files = [
     "COPYING",
     "COPYING.CODE",
-    "COPYING.CONTENT",
+    "COPYING.STATIC_FILES_NON_SW",
     "COPYING.GPLv3",
 ]
 

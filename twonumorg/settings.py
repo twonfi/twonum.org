@@ -290,6 +290,39 @@ SERVER = env("SERVER")
 # does this even work?
 NOINDEX = env("NOINDEX")
 
+# Log
+LOGGING = {
+    'version': 1,
+    'disables_existing_loggers': False,
+    'formatters': {
+        'verbose': {
+            'format': '{levelname} {asctime} {module} {message}',
+            'style': '{',
+        },
+    },
+    'handlers': {
+        'console': {
+            'class': 'logging.StreamHandler',
+        },
+    },
+    'root': {
+        'handlers': ['console'],
+        'level': 'DEBUG',
+    },
+    'loggers': {
+        'django': {
+            'handlers': ['console'],
+            'level': 'DEBUG',
+            'propagate': False,
+        },
+        '': {
+            'handlers': ['console'],
+            'level': 'INFO',
+            'propagate': False,
+        }
+    },
+}
+
 # Caching
 #
 # Cadence likes Memcached and has strong opinions on Redis.
