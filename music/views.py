@@ -121,8 +121,8 @@ def now_playing(request: HttpRequest) -> Response:
     This is what she's enjoying at the moment!
 
     Returns:
-        The data, or False if Cadence is not listening to anything.
-        It's False because None (null) doesn't work.
+        The data, or ``query_time`` only if Cadence is not
+        listening to anything.
     """
     data = get_what_cadence_is_blasting_in_her_ears_but_cached()
 
