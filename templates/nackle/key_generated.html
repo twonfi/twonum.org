@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+
+{% block main %}
+  <p>here's your new token! this has been hashed by the server, so you'll never see it again.</p>
+  <pre>{{ token }}</pre>
+  <p>the software will call this key <code>{{ key.id }}</code>.</p>
+  <a href>again! again!</a>
+{% endblock main %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block main %}
+  <p>1 free key included with every new Aime!</p>
+  <p>you do know about the implications of a magical string that can access all of this realm, right, Cadence?</p>
+
+  <fieldset><legend>generate a new key</legend>
+    <p>this key will have access as your user for the twonum.org and nackle APIs.</p>
+    <hr>
+    <form method="post">{% csrf_token %}
+      <label for="username">User:</label>
+      <input id="username" name="username" type="text" value="{{ request.user.username }}" disabled>
+      {{ form.as_p }}
+      <button class="button-old" type="submit">let's go!</button>
+    </form>
+  </fieldset>
+{% endblock main %}

@@ -1,0 +1,55 @@
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence A.
+#  <https://www.twonum.org/>
+#
+#  This file is part of the twonum.org software.
+#
+#  twonum.org is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Affero General Public License as
+#  published by the Free Software Foundation, either version 3 of the
+#  License, or (at your option) any later version.
+#
+#  twonum.org is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Affero General Public License for more details.
+#
+#  You should have received a copy of the GNU Affero General Public
+#  License along with twonum.org.  If not, see
+#  <https://www.gnu.org/licenses/>.
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render
+
+from nackle.forms import GenerateKeyForm
+from nackle.models import Key
+
+
+@login_required
+def generate_key(request):
+    if request.method == 'POST':
+        form = GenerateKeyForm(request.POST)
+
+        if form.is_valid():
+            description = form.cleaned_data['description']
+
+            key, token = Key.generate(request.user, description)
+            key.save()
+
+            context = {
+                'bare': True,
+                'title': 'got your key!',
+                'key': key,
+                'token': token,
+            }
+
+            return render(request, 'nackle/key_generated.html', context)
+    else:
+        form = GenerateKeyForm()
+
+    context = {
+        'bare': True,
+        'title': 'nackle: generate key',
+        'form': form,
+    }
+
+    return render(request, 'nackle/generate_key.html', context)

@@ -36,7 +36,7 @@ def home(request):
         posts.append(item)
 
     context = {
-        "title": "Blog",
+        "title": "weblog",
         "h1_from_title": False,
         "posts": posts,
         "admin_url": reverse("admin:doublefloat_post_add"),

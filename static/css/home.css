@@ -20,9 +20,34 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  text-transform: lowercase;
 
   h2 {
     text-align: center;
+  }
+
+  .wr-prev {
+    padding-right: 4px;
+    border-right: 2px dotted #685c81;
+  }
+
+  img.wr-logo {
+    height: 16px;
+    vertical-align: middle;
+  }
+
+  .wr-main {
+    font-weight: bold;
+    margin: 0 2px;
+  }
+
+  .wr-rand {
+    font-size: 70%;
+  }
+
+  .wr-next {
+    padding-left: 4px;
+    border-left: 2px dotted #685c81;
   }
 }
 #webrings > * {

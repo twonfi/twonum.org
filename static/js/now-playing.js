@@ -1,7 +1,7 @@
 // noinspection JSUnresolvedReference
 
 /*
- * Copyright (C) 2026 twonum.org, otherwise known as Cadence
+ * Copyright (C) 2026 twonum.org, otherwise known as Cadence A.
  * <https://www.twonum.org/>
  *
  * This file is part of the twonum.org software.
