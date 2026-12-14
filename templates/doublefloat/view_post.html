@@ -1,9 +1,8 @@
-{% extends 'base.html' %}
+{% extends 'doublefloat/base.html' %}
 {% load static %}
 {% load markdown_extras %}
 
 {% block head %}
-  <link rel="stylesheet" href="{% static 'css/doublefloat.css' %}">
   <link rel="canonical" href="https://{{ request.site.domain }}{{ post.get_absolute_url }}">
 {% endblock %}
 

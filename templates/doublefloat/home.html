@@ -1,21 +1,22 @@
-{% extends 'base.html' %}
+{% extends 'doublefloat/base.html' %}
 {% load static %}
 {% load markdown_extras %}
 
 {% block head %}
-  <link rel="stylesheet" href="{% static 'css/doublefloat.css' %}">
   <link rel="canonical" href="https://{{ request.site.domain }}{% url 'doublefloat:home' %}">
 {% endblock %}
 
 {% block main %}
-  <h1>the twonum blog</h1>
-  <ul class="icon-group">
-    <li><a href="{% url 'doublefloat:rss_feed' %}">RSS feed</a></li>
-    <li><a href="{% url 'doublefloat:atom_feed' %}">Atom feed</a></li>
-  </ul>
+  <h1>Cadence's journal</h1>
+
+  <p>You found my weblog!</p>
+  <p>This is a place where I sometimes write, ramble, and share about various things I encounter.
+    Some of these are just random thoughts, but others will be detailed experiences of oddities and other memories I
+    find interesting.</p>
+  <p><a href="{% url 'doublefloat:rss_feed' %}">rss feed</a>, <a href="{% url 'doublefloat:atom_feed' %}">atom feed</a></p>
 
   <hr>
-  <h2>posts on Cadence's blog</h2>
+  <h2>pages in Cadence's journal</h2>
   {% for item in posts %}
     <h3>{{ item.0 }}</h3>
     <ul aria-label="Posts on Cadence's blog" id="posts">

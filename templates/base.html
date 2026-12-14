@@ -22,6 +22,7 @@
     </style>
   </noscript>
 {% block head %}{% endblock head %}
+{% block head2 %}{% endblock head2 %}
   <!--
     There used to be an Easter egg here, but I removed it because it's not compliant.
     It's still on <https://www.twonum.org/easteregg/>.
@@ -51,7 +52,7 @@
             {% endif %}
             <li><a href="https://www.twonum.org/blog/posts/website/#button">↑ button!</a></li>
             <li><hr></li>
-            <li><a href="{% url 'doublefloat:home' %}">blog</a></li>
+            <li><a href="{% url 'doublefloat:home' %}">journal</a></li>
             <li><a href="{% url 'projects:home' %}">projects</a></li>
             <li><a href="{% url 'pronums:home' %}">pronums</a></li>
             <li><a href="{% url 'cityfolk:folks' %}">people</a></li>
