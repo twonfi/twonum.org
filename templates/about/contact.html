@@ -9,15 +9,18 @@
 {% endblock head %}
 
 {% block main %}
-  <p>There's three ways to contact me. My suggestion is to <strong>use the one that you're most familiar with.</strong></p> 
-  <p>This is so you don't accidentally mess up the encryption. If you only know OpenPGP-encrypted email but know how to use it well (and not leak any messages), then that's great and you should just use it. The same goes for Matrix and Signal.</p>
-  <p>If you don't know Matrix or GnuPG, Signal is a good place to start, mainly because it's much more user-friendly and much harder to mess up.</p>
-  <p>Keep reading to learn more!</p>
-
-  <h2>Email</h2>
-  <p>Feel free to send me an email about...well, anything, really! I love getting letters from people on the Internet.</p>
+  <h2>email</h2>
+  {# This email address is a honeypot to catch lazy spammers #}
+  <p id="hp-email" hidden>
+    My email address is <strong><em>not</em></strong> <a href="mailto:twonumorg@h.dblfloat.com">twonumorg@h.dblfloat.com</a>.
+    Please do <strong><em>not</em></strong> write to that address.
+    Keep reading to find my real email address.
+  </p>
+  <p>Feel free to email me about...well, anything, really! I love getting letters in my inbox from anyone
+    (as long as they're nice!).</p>
   <details><summary>I want to sell you something</summary>
     <p><b>Please, for the love of Cadence, don't do that.</b></p>
+    <p>You will make me very angry and I do not want you to do it!</p>
   </details>
   <details><summary>I want to hire you or make a guest post</summary>
     <p><b>My inbox is not a soapbox.</b></p>
@@ -43,31 +46,12 @@
     <p>Feel free to encrypt your email with my key, which you can receive using Web Key Directory.</p>
   </details>
 
-  <hr>
-
-  <h2>Matrix</h2>
+  <h2>matrix</h2>
   <p>If you want a real-time chat, federation, and end-to-end encryption, talk to me on <a href="https://matrix.org"</a>Matrix</a>!</p>
   <p>Point your client to <code>@twonum:twonum.org</code> or use <a href="https://matrix.to/#/@twonum:twonum.org">matrix.to</a>.</p>
 
-  <h2>Signal</h2>
-  <p><strong>Recommended if you don't know Matrix or OpenPGP.</strong></p>
-  <p>Use this <a href="https://signal.me/#eu/fHg4vl8uzUk6OmWthQYD7lOrAdy0st-1VRk7eCao70X_CzV_FTBKpIPZ_oMsa-H2">Signal contact</a> for easy, secure end-to-end encryption.</p>
-
-  <hr>
-
-  <h2>Other methods</h2>
-  <p><strong><em>These are the only ways to contact me.</em></strong> Other methods use proprietary software, are not end-to-end encrypted, or are a combination of the two. As a result, requests on any other platforms, including those listed on <a href="https://hub.twonum.org/">hub.twonum.org</a>, will be ignored.</p>
-  <p>In particular, <a href="https://cadence.moe/blog/2020-06-06-why-you-shouldnt-trust-discord">Discord</a> friend requests will be ignored and will be deleted immediately.</p>
-
-{#    <h2>Guestbook</h2>#}
-{#    <p>#}
-{#      Before the advent of social media, there was the guestbook, which let site visitors communicate with its#}
-{#      owner&mdash;<i>ahem</i>&mdash;enough yapping. Here's my guestbook.#}
-{#      Some may consider this a relic of the past, but hey&mdash;it might as well be a way to take break from social media.#}
-{#    <p>#}
-{#      Besides the guestbook, there was the hit counter.#}
-{#      I have one too: <b>{{ time_machine.hits }} requests</b> have been made to this page.#}
-{#    </p>#}
-{#{% include 'core/comments.html' with object=time_machine %}#}
+  <h2>elsewhere</h2>
+  <p>If you want an account on a platform, see my <a href="https://hub.twonum.org/">link hub</a>!</p>
+  <p>If you're contacting me, please use either email or Matrix because that's what I actually check.</p>
 {% endblock main %}
 

@@ -409,18 +409,6 @@ wheels = [
 ]
 
 [[package]]
-name = "django-crispy-forms"
-version = "2.7"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "django" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/bc/f5/b79e3ed7cae871d5d71bf3448d627e1fabab769358bb90808bec056556fe/django_crispy_forms-2.7.tar.gz", hash = "sha256:4c59bed60417375cba26cebb2c67ab350b655934670270b1c89dbcd7e60f1b4c", size = 1097842, upload-time = "2026-07-29T11:12:12.081Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/1f/44/50335d09c4deb70affee0c54feef07ba458df015e32e45490615d9dc5b6b/django_crispy_forms-2.7-py3-none-any.whl", hash = "sha256:42a7ecb05ac3fd050d006dfe7aeceb7f318c30e5b5124ff619e2be252f36f096", size = 31478, upload-time = "2026-07-29T11:12:11.052Z" },
-]
-
-[[package]]
 name = "django-environ"
 version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1163,7 +1151,6 @@ dependencies = [
     { name = "django-allauth", extra = ["mfa", "socialaccount"] },
     { name = "django-cleanup" },
     { name = "django-cors-headers" },
-    { name = "django-crispy-forms" },
     { name = "django-environ" },
     { name = "django-filter" },
     { name = "django-ipware" },
@@ -1200,7 +1187,6 @@ requires-dist = [
     { name = "django-allauth", extras = ["mfa", "socialaccount"], specifier = "~=65.23.0" },
     { name = "django-cleanup", specifier = "~=9.0.0" },
     { name = "django-cors-headers", specifier = "~=4.9.0" },
-    { name = "django-crispy-forms", specifier = "~=2.4" },
     { name = "django-environ", specifier = "~=0.14.0" },
     { name = "django-filter", specifier = ">=26.2" },
     { name = "django-ipware", specifier = "~=9.0.1" },

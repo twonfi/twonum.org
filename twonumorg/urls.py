@@ -1,4 +1,4 @@
-#  Copyright (C) 2026 twonum.org, otherwise known as Cadence
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence A.
 #  <https://www.twonum.org/>
 #
 #  This file is part of the twonum.org software.
@@ -93,6 +93,8 @@ urlpatterns = [
     path("pronums/", include("pronums.urls")),
     path("music/", include("music.urls")),
     path("folks/", include("cityfolk.urls")),
+    path("nackle/", include("nackle.urls")),
+    path("n/", include("nackle.nacl_urls")),
     path("easteregg/", core.views.pokemon_easter_egg),
     path("", include("home.urls")),
 ]

@@ -1,4 +1,4 @@
-#  Copyright (C) 2025-2026 twonum.org, otherwise known as Cadence
+#  Copyright (C) 2025-2026 twonum.org, otherwise known as Cadence A.
 #  <https://www.twonum.org/>
 #
 #  This file is part of the twonum.org software.
@@ -95,8 +95,6 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.mfa",
     "widget_tweaks",
-    # django-crispy-forms
-    "crispy_forms",
     # Auto-delete files after change in the associated object
     "django_cleanup.apps.CleanupConfig",
     # django-comments-xtd (in this order!)
@@ -112,6 +110,7 @@ INSTALLED_APPS = [
     "music.apps.MusicConfig",
     "tndebug.apps.TnDebugConfig",
     "cityfolk.apps.CityFolkConfig",
+    "nackle.apps.NaclstackConfig",
 ]
 INSTALLED_APPS += env("INSTALLED_APPS")
 
@@ -354,7 +353,8 @@ REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
     # Authentication and permissions
     "DEFAULT_AUTHENTICATION_CLASSES": [
-        "rest_framework.authentication.SessionAuthentication"
+        "nackle.authentication.NaclstackKeyAuthentication",
+        "rest_framework.authentication.SessionAuthentication",
     ],
 }
 
