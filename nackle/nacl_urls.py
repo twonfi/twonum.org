@@ -18,6 +18,12 @@
 
 """/n/ file access URLs."""
 
-urlpatterns = [
+from django.urls import path
 
+from nackle import views
+
+app_name = 'nacl'
+
+urlpatterns = [
+    path('<path:name>', views.file_path),
 ]

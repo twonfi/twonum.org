@@ -1,0 +1,49 @@
+#  Copyright (C) 2026 twonum.org, otherwise known as Cadence A.
+#  <https://www.twonum.org/>
+#
+#  This file is part of the twonum.org software.
+#
+#  twonum.org is free software: you can redistribute it and/or modify
+#  it under the terms of the GNU Affero General Public License as
+#  published by the Free Software Foundation, either version 3 of the
+#  License, or (at your option) any later version.
+#
+#  twonum.org is distributed in the hope that it will be useful,
+#  but WITHOUT ANY WARRANTY; without even the implied warranty of
+#  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+#  GNU Affero General Public License for more details.
+#
+#  You should have received a copy of the GNU Affero General Public
+#  License along with twonum.org.  If not, see
+#  <https://www.gnu.org/licenses/>.
+
+# on armarouge, this is proxied by IIS
+# on linux devel systems, this is proxied by apache
+# not used in production!
+
+http://localhost:8001 {
+  log {
+    output stdout
+    format console
+  }
+
+  reverse_proxy :8000 {
+    @accel header C3-Proxy-File *
+
+    handle_response @accel {
+      # header >Content-Disposition {rp.header.Content-Disposition}
+      header Content-Type {rp.header.Content-Type}
+      header Allow {rp.header.Allow}
+      header Cross-Origin-Opener-Policy {rp.header.Cross-Origin-Opener-Policy}
+      header Referrer-Policy {rp.header.Referrer-Policy}
+      header Vary {rp.header.Vary}
+      header X-Frame-Options {rp.header.X-Frame-Options}
+      header X-Content-Type-Options "nosniff"
+      rewrite * {rp.header.C3-Proxy-File}
+      # /home/twonum/git/alcremie.twonum.org/twonum/twonum.org/media/
+      # C:\Users\twonum\git\alcremie.twonum.org\twonum\twonum.org\media\
+      root * ./media/
+      file_server
+    }
+  }
+}

@@ -95,8 +95,6 @@ INSTALLED_APPS = [
     "allauth.socialaccount",
     "allauth.mfa",
     "widget_tweaks",
-    # Auto-delete files after change in the associated object
-    "django_cleanup.apps.CleanupConfig",
     # django-comments-xtd (in this order!)
     # "django_comments_xtd",
     # "django_comments",
@@ -111,6 +109,8 @@ INSTALLED_APPS = [
     "tndebug.apps.TnDebugConfig",
     "cityfolk.apps.CityFolkConfig",
     "nackle.apps.NaclstackConfig",
+    # cleanup
+    "django_cleanup.apps.CleanupConfig",
 ]
 INSTALLED_APPS += env("INSTALLED_APPS")
 
@@ -150,7 +150,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "django.template.context_processors.csp",
                 # Cadence
-                "core.context_processors.global_pokemon_question",
+                "core.context_processors.global_environment",
             ],
         },
     },

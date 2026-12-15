@@ -19,6 +19,8 @@
 
 """Admin actions for nackle."""
 
+from mimetypes import guess_file_type
+
 from django.contrib import admin
 from django.contrib.auth import get_permission_codename
 
@@ -55,3 +57,33 @@ class KeyAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, *args, **kwargs):
         return False
+
+@admin.register(models.File)
+class FileAdmin(admin.ModelAdmin):
+    list_display = ('name', 'creation_date')
+
+    def get_fields(self, request, obj=None):
+        fields = ['name', 'file', 'content_type']
+        if obj:
+            fields += ['creator', 'creation_date']
+        return fields
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = ['creator', 'creation_date']
+        if obj:
+            fields += ['name']
+        return fields
+
+    def get_form(self, request, obj=None, change=False, **kwargs):
+        form = super().get_form(request, obj, change, **kwargs)
+        form.base_fields['content_type'].required = False
+        return form
+
+    def save_model(self, request, obj: models.File, form, change):
+        obj.creator = request.user
+
+        if not obj.content_type:
+            guess = guess_file_type(obj.name)[0]
+            obj.content_type = guess if guess else 'application/octet-stream'
+
+        super().save_model(request, obj, form, change)

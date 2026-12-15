@@ -17,7 +17,7 @@
 #  License along with twonum.org.  If not, see
 #  <https://www.gnu.org/licenses/>.
 
-"""Models (keys, objects) for nackle."""
+"""Models (keys, files) for nackle."""
 
 from hashlib import sha256
 import string
@@ -32,6 +32,9 @@ from nackle import RevokedError
 
 User = get_user_model()
 
+# Note to future Cadence:
+# If you change this, make sure to check where the file model is used
+# (like the nackle views)!
 FILENAME_VALID_CHARS = string.ascii_letters + string.digits + '_.-/'
 
 
@@ -238,9 +241,39 @@ def validate_file_name(name: str) -> None:
         raise ValidationError(errors)
 
 
-# class File(models.Model):
-#     """A file, stored using Django's media file framework."""
-#
-#     name = models.CharField(max_length=512, validators=[validate_file_name])
-#     file = models.FileField(upload_to='nackle_files/')
-#     creator = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+def get_file_filename(instance: File, filename: str) -> str:  # noqa
+    name_parts = instance.name.rsplit('.', 1)
+    name = f'naclstack/{name_parts[0]}.{get_random_string(16)}'
+
+    if len(name_parts) == 2:
+        name += f'.{name_parts[1]}'
+
+    return name
+
+
+def validate_file_size(file):
+    max_size = 100 * 1024 * 1024  # 100 MB
+    if file.size > max_size:
+        raise ValidationError('File size cannot exceed 100 MB.')
+
+
+class File(models.Model):
+    """A file, stored using Django's media file framework."""
+
+    name = models.CharField(
+        primary_key=True,
+        max_length=448,
+        validators=[validate_file_name],
+        help_text="Cannot be changed after creation.",
+    )
+    file = models.FileField(
+        upload_to=get_file_filename,
+        max_length=512,
+        validators=[validate_file_size],
+    )
+    creator = models.ForeignKey(User, on_delete=models.SET_NULL, null=True)
+    creation_date = models.DateTimeField(auto_now_add=True)
+    content_type = models.CharField(max_length=50)
+
+    def __str__(self) -> str:
+        return self.name

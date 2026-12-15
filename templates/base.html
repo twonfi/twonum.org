@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block head_title %}{% endblock head_title %}{{ title }}{% if show_site_name_in_title is not False %} &ndash; cadence's website // twonum{% endif %}</title>
+  <title>{% if environment == 'debug' %}&lt;debug&gt; {% endif %}{% block head_title %}{% endblock head_title %}{{ title }}{% if show_site_name_in_title is not False %} &ndash; cadence's website // twonum{% endif %}</title>
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link href="https://twonum.org/_f/Outfit/1.css" rel="stylesheet" integrity="sha512-M+KY+VRjfG2n8vhjZ4Qw+++aELqpDFlevb2c8sfXJwdHuRWDRjGnLFwjjbYdSgc6w6U0RnwS8Lxx6k1SrW8tjg==" crossorigin>
   <link href="https://twonum.org/_f/DepartureMono/2.css" rel="stylesheet" integrity="sha512-RzUPo5cjtxmfybJz86i8K7anzZ+xU1YSameEtd83/NU6cpbRTJHoGy75Zs7FkFbdaDzhC+0gNNB0UzR4klya+g==" crossorigin>
