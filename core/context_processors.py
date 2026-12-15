@@ -1,8 +1,8 @@
-from twonumorg import eastereggs
+from twonumorg import get_environment
 
 
 # noinspection unused-parameter
-def global_pokemon_question(request) -> dict[str, str]:
+def global_environment(request) -> dict[str, str]:
     return {
-        "pokemon_question": eastereggs.pokemon_question(4)
+        "environment": get_environment()
     }

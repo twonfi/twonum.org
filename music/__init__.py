@@ -107,7 +107,7 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
         # same bot verification used for now_playing
         if 'application/json' not in mb_resp.headers['Content-Type']:
             logger.warning(
-                "** OOPS! -- The ListenBrainz API didn't return JSON,"
+                "** OOPS! -- The MusicBrainz API didn't return JSON,"
                 " possibly serving a bot challenge."
                 " Continuing by returning an empty response.")
             return datetime.now(timezone.utc)

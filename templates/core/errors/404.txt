@@ -9,3 +9,9 @@ lost.
   Nobody took note of why or how it happened. The only thing we
 know is that it's not there.
 {% endblock message %}
+
+{% block cadence_note %}
+  "The page or file you were looking for either got moved and
+nobody told me, or it's just gone. Either way, I don't have it,
+so there's not much I can do."
+{% endblock cadence_note %}

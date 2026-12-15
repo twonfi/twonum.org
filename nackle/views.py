@@ -18,10 +18,11 @@
 #  <https://www.gnu.org/licenses/>.
 
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from django.http import HttpResponse
 
 from nackle.forms import GenerateKeyForm
-from nackle.models import Key
+from nackle.models import Key, File
 
 
 @login_required
@@ -53,3 +54,20 @@ def generate_key(request):
     }
 
     return render(request, 'nackle/generate_key.html', context)
+
+
+def file_path(request, name: str):
+    file = get_object_or_404(File, name=name)
+    filename = file.name.rsplit('/', 1)[-1]
+
+    if not file.file.name:
+        raise ValueError('file.file.name is somehow none??')
+
+    # prepare the response
+    resp = HttpResponse()
+    resp['C3-Proxy-File'] = file.file.name
+    resp['Content-Type'] = file.content_type
+    resp['Allow'] = 'GET, HEAD, OPTIONS'
+    # resp['Content-Disposition'] = f'inline; filename="{filename}'
+
+    return resp
