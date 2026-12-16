@@ -1197,7 +1197,7 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "django", extras = ["argon2"], specifier = "~=6.1.4" },
-    { name = "django-allauth", extras = ["mfa", "socialaccount"], specifier = "~=65.23.0" },
+    { name = "django-allauth", extras = ["mfa", "socialaccount"], specifier = "~=65.23.1" },
     { name = "django-cleanup", specifier = "~=9.0.0" },
     { name = "django-cors-headers", specifier = "~=4.9.0" },
     { name = "django-crispy-forms", specifier = "~=2.4" },
