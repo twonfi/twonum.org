@@ -20,6 +20,7 @@
 """Models (keys, files) for nackle."""
 
 from hashlib import sha256
+from secrets import compare_digest
 import string
 
 from django.db import models
@@ -175,7 +176,7 @@ class Key(models.Model):
             except cls.DoesNotExist:
                 return False
 
-            if not key.revoked and cls.hash_token(token, ver) == key.token_hash:
+            if not key.revoked and compare_digest(cls.hash_token(token, ver), key.token_hash):
                 return key
             else:
                 return False
