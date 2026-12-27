@@ -1,6 +1,5 @@
 from django.contrib.syndication.views import Feed
 from django.utils.feedgenerator import Rss201rev2Feed, Atom1Feed
-from minify_html import minify
 
 from .models import Post
 from core.templatetags.markdown_extras import markdown
