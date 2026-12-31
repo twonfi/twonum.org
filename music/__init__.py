@@ -91,38 +91,46 @@ def get_what_cadence_is_blasting_in_her_ears(token: str | None = None) -> NowPla
         return datetime.now(timezone.utc)
 
     track_metadata = np_data['listens'][0]['track_metadata']
+    additional_info = track_metadata['additional_info']
 
-    try:
-        mb_resp = session.get(
-            'https://api.listenbrainz.org/1/metadata/lookup/',
-            params={
-                'artist_name': track_metadata['artist_name'],
-                'release_name': track_metadata['release_name'],
-                'recording_name': track_metadata['track_name'],
-                'metadata': True,
-                'inc': 'release',
-            },
-        )
-        mb_resp.raise_for_status()
-        # same bot verification used for now_playing
-        if 'application/json' not in mb_resp.headers['Content-Type']:
-            logger.warning(
-                "** OOPS! -- The MusicBrainz API didn't return JSON,"
-                " possibly serving a bot challenge."
-                " Continuing by returning an empty response.")
-            return datetime.now(timezone.utc)
-
-        mb_data = mb_resp.json()
-        caa_mbid = mb_data['metadata']['release']['caa_release_mbid']
-        recording_mbid = mb_data['recording_mbid']
-
-        cover_full_size_url = f'https://coverartarchive.org/release/{caa_mbid}/front'
+    if 'recording_mbid' in additional_info and 'release_mbid' in additional_info:
+        cover_full_size_url = ('https://coverartarchive.org'
+                               f'/release/{additional_info['release_mbid']}/front')
         cover_url = f'{cover_full_size_url}-250'
-        listenbrainz_url = f'https://listenbrainz.org/track/{recording_mbid}/'
-    except requests.exceptions.HTTPError, IndexError, KeyError, ValueError:
-        cover_url = None
-        cover_full_size_url = None
-        listenbrainz_url = None
+        listenbrainz_url = ('https://listenbrainz.org'
+                            f'/track/{additional_info['release_mbid']}/')
+    else:
+        try:
+            mb_resp = session.get(
+                'https://api.listenbrainz.org/1/metadata/lookup/',
+                params={
+                    'artist_name': track_metadata['artist_name'],
+                    'release_name': track_metadata['release_name'],
+                    'recording_name': track_metadata['track_name'],
+                    'metadata': True,
+                    'inc': 'release',
+                },
+            )
+            mb_resp.raise_for_status()
+            # same bot verification used for now_playing
+            if 'application/json' not in mb_resp.headers['Content-Type']:
+                logger.warning(
+                    "** OOPS! -- The MusicBrainz API didn't return JSON,"
+                    " possibly serving a bot challenge."
+                    " Continuing by returning an empty response.")
+                return datetime.now(timezone.utc)
+
+            mb_data = mb_resp.json()
+            caa_mbid = mb_data['metadata']['release']['caa_release_mbid']
+            recording_mbid = mb_data['recording_mbid']
+
+            cover_full_size_url = f'https://coverartarchive.org/release/{caa_mbid}/front'
+            cover_url = f'{cover_full_size_url}-250'
+            listenbrainz_url = f'https://listenbrainz.org/track/{recording_mbid}/'
+        except requests.exceptions.HTTPError, IndexError, KeyError, ValueError:
+            cover_url = None
+            cover_full_size_url = None
+            listenbrainz_url = None
 
     duration_s = track_metadata['additional_info']['duration_ms'] // 1000
     m, s = divmod(duration_s, 60)
